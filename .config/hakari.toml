@@ -39,3 +39,9 @@ platforms = [
 
 # Write out exact versions rather than a semver range. (Defaults to false.)
 # exact-versions = true
+
+# Keep serde_json out of amaru-deps because amaru enables preserve_order, which changes serde_json::Map globally.
+[traversal-excludes]
+third-party = [
+  { name = "serde_json" },
+]
